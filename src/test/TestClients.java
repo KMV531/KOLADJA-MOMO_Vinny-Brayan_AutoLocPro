@@ -1,0 +1,15 @@
+package  test;
+
+import clients.Client;
+
+public class TestClients {
+    public static void main(String[] args) {
+        Client c0 = new Client();
+        c0.afficherInfos();
+        Client c1 = new Client("Jean", "Dupont", "2036yrut", "05678389", 1998);
+        System.out.println("Age de c1 : " + c1.calculerAge(2026));
+        Client c2 = new Client(c1);
+        c1.afficherInfos();
+        c2.afficherInfos();
+    }
+}
