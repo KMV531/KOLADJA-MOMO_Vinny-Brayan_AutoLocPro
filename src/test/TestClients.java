@@ -11,5 +11,15 @@ public class TestClients {
         Client c2 = new Client(c1);
         c1.afficherInfos();
         c2.afficherInfos();
+
+        // Tester equals() sur numeroPermis
+        Client cA = new Client("Alice", "Martin", "PERM-001", "0600000001", 1995);
+        Client cB = new Client("Bob", "Durand", "PERM-001", "0600000002", 1990);
+        System.out.println("== : " + (cA == cB));
+        System.out.println("equals : " + cA.equals(cB));   // true car même numeroPermis
+
+        // Compteur
+        System.out.println("Clients crees : " + Client.getCompteurClients());
+
     }
 }

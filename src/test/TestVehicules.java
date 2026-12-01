@@ -28,6 +28,31 @@ public class TestVehicules {
         v1.afficherInfos();
         Vehicule v2 = new Vehicule(v1);
         v2.afficherInfos();
+
+        // Tester equals()
+        Vehicule vA = new Vehicule("XX-999-YY", "Toyota", "Yaris", 40.0);
+        Vehicule vB = new Vehicule("XX-999-YY", "Peugeot", "208", 35.0);
+        System.out.println("== : " + (vA == vB));           // doit afficher false
+        System.out.println("equals : " + vA.equals(vB));    // doit afficher true
+
+        // Afficher le compteur
+        System.out.println("Vehicules crees : " + Vehicule.getCompteurVehicules());
+        // Note : getCompteurVehicules() est static → on l'appelle sur la CLASSE, pas sur un objet
+
+        // Tester les validations des setters
+        vA.setKilometrage(-100);     // doit afficher ton message d'erreur et ne rien changer
+        vA.setTarifJournalier(-50);  // idem
+
+        // Tableau de 3 véhicules affiché avec for-each
+        Vehicule[] flotte = {
+                new Vehicule("AA-001-BB", "Renault", "Clio", 35.0),
+                new Vehicule("AA-002-BB", "Peugeot", "308", 45.0),
+                new Vehicule("AA-003-BB", "Toyota", "Yaris", 40.0)
+        };
+        for (Vehicule v : flotte) {
+            System.out.println(v);   // appelle toString() automatiquement !
+        }
+
         sc.close();
     }
 }
