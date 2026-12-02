@@ -10,6 +10,9 @@ public class Client {
     private static int compteurClients = 0;
     public static int getCompteurClients() { return compteurClients; }
 
+    public double calculerRemise() {
+        return  0.0;
+    }
 
     // Constructeur par defaut
     public Client() {

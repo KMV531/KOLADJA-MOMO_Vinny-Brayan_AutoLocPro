@@ -2,12 +2,12 @@ package vehicules;
 
 public class Vehicule {
     // TODO: Implement the Vehicule class
-    private String immatriculation;
-    private String marque;
-    private String modele;
-    private int kilometrage;
-    private double tarifJournalier;
-    private boolean disponible;
+    protected String immatriculation;
+    protected String marque;
+    protected String modele;
+    protected int kilometrage;
+    protected double tarifJournalier;
+    protected boolean disponible;
 
     private static int compteurVehicules = 0;
     public static final String DEVISE = "EUR";

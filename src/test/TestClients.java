@@ -1,6 +1,8 @@
 package  test;
 
 import clients.Client;
+import clients.Particulier;
+import clients.Entreprise;
 
 public class TestClients {
     public static void main(String[] args) {
@@ -21,5 +23,15 @@ public class TestClients {
         // Compteur
         System.out.println("Clients crees : " + Client.getCompteurClients());
 
+        // --- Test Particulier et Entreprise ---
+        System.out.println("\n=== Clients polymorphes ===");
+        Client[] clients = {
+                new Particulier("Alice", "Martin", "P-001", "0600000001", 1995, true),
+                new Entreprise("Bob", "Durand", "P-002", "0600000002", 1980, "TechCorp", "12345678901234")
+        };
+        for (Client c : clients) {
+            System.out.println(c);
+            System.out.println("  → Remise : " + (c.calculerRemise() * 100) + "%");
+        }
     }
 }

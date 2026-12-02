@@ -1,6 +1,11 @@
 package test;
 
 import vehicules.Vehicule;
+import vehicules.Voiture;
+import vehicules.Moto;
+import vehicules.Utilitaire;
+import vehicules.VehiculeLuxe;
+
 import java.util.Scanner;
 
 public class TestVehicules {
@@ -44,14 +49,36 @@ public class TestVehicules {
         vA.setTarifJournalier(-50);  // idem
 
         // Tableau de 3 véhicules affiché avec for-each
-        Vehicule[] flotte = {
+        Vehicule[] flotteSimple = {
                 new Vehicule("AA-001-BB", "Renault", "Clio", 35.0),
                 new Vehicule("AA-002-BB", "Peugeot", "308", 45.0),
                 new Vehicule("AA-003-BB", "Toyota", "Yaris", 40.0)
         };
-        for (Vehicule v : flotte) {
+        for (Vehicule v : flotteSimple) {
             System.out.println(v);   // appelle toString() automatiquement !
         }
+
+        // --- Test polymorphisme ---
+        System.out.println("\n=== Flotte polymorphe ===");
+        Vehicule[] flotte = {
+                new Voiture("AA-111-BB", "Peugeot", "308", 45.0, 5, "Essence", false),
+                new Moto("AA-222-BB", "Yamaha", "MT-07", 30.0, 689),
+                new Utilitaire("AA-333-BB", "Renault", "Master", 60.0, 12.0, 1200),
+                new VehiculeLuxe("AA-444-BB", "Mercedes", "Classe S", 250.0, 4, "Essence", true, true, new String[]{"WiFi", "Bar"})
+        };
+
+        for (Vehicule v : flotte) {
+            System.out.println(v);   // toString() polymorphe
+            if (v instanceof Moto) {
+                Moto m = (Moto) v;   // downcast
+                System.out.println("  → Permis A2/A requis : " + m.necessitePermisA2OuA());
+            }
+            if (v instanceof Utilitaire) {
+                Utilitaire u = (Utilitaire) v;   // downcast
+                System.out.println("  → Peut transporter 800kg : " + u.peutTransporter(800));
+            }
+        }
+
 
         sc.close();
     }
