@@ -1,17 +1,32 @@
 package vehicules;
 
-public class Vehicule {
+import interfaces.Assurable;
+import interfaces.Reservable;
+import vehicules.EtatVehicule;
+import clients.Client;
+
+public abstract class Vehicule implements Assurable, Reservable {
     // TODO: Implement the Vehicule class
     protected String immatriculation;
     protected String marque;
     protected String modele;
     protected int kilometrage;
     protected double tarifJournalier;
-    protected boolean disponible;
+    protected EtatVehicule etat;
 
     private static int compteurVehicules = 0;
     public static final String DEVISE = "EUR";
     public static int getCompteurVehicules() {return compteurVehicules;}
+
+    public abstract double calculerTarifLocation(int nbJours);
+    public abstract String getCategorie();
+
+    protected void journaliser(String action) {
+        System.out.println("[LOG]" + immatriculation + " : " + action);
+    }
+
+    private double franchise = 0;
+    private boolean assure = false;
 
     // Constructeur par defaut
     public Vehicule() {
@@ -19,7 +34,7 @@ public class Vehicule {
         immatriculation = "N/A";
         marque = "N/A";
         modele = "N/A";
-        disponible = true;
+        etat = EtatVehicule.DISPONIBLE;
         kilometrage = 0;
         tarifJournalier = 0.0;
         compteurVehicules++;
@@ -32,7 +47,7 @@ public class Vehicule {
         this.marque = marque;
         this.modele = modele;
         this.tarifJournalier = tarifJournalier;
-        disponible = true;
+        etat = EtatVehicule.DISPONIBLE;
         kilometrage = 0;
         compteurVehicules++;
     }
@@ -48,7 +63,7 @@ public class Vehicule {
         this.marque = V.marque;
         this.modele = V.modele;
         this.tarifJournalier = V.tarifJournalier;
-        this.disponible = V.disponible;
+        this.etat = V.etat;
         this.kilometrage = V.kilometrage;
         compteurVehicules++;
     }
@@ -60,14 +75,14 @@ public class Vehicule {
 
     // Methode d'instance
     public void afficherInfos() {
-    System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", disponible=" + disponible + "}");
+    System.out.println("Vehicule{immatriculation='" + immatriculation + "', marque='" + marque + "', modele='" + modele + "', km=" + kilometrage + ", tarif=" + tarifJournalier + ", etat=" + etat + "}");
     }
 
     @Override
     public String toString() {
         return String.format("[%s] %s %s - %d km - %.2f %s/jour - %s",
                 immatriculation, marque, modele, kilometrage, tarifJournalier, DEVISE,
-                disponible ? "DISPONIBLE" : "INDISPONIBLE");
+                etat);
     }
 
     @Override
@@ -130,10 +145,46 @@ public class Vehicule {
     }
 
     public boolean isDisponible() {
-        return disponible;
+        return etat == EtatVehicule.DISPONIBLE;
     }
 
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    public void setEtat(EtatVehicule etat) {
+        this.etat = etat;
     }
+
+    @Override
+    public double calculerPrimeAssurance() {
+        return TAUX_BASE_ASSURANCE * tarifJournalier;  // 3% du tarif journalier
+    }
+
+    @Override
+    public boolean estAssure() {
+        return assure;
+    }
+
+    @Override
+    public void souscrireAssurance(double montantFranchise) {
+        this.franchise = montantFranchise;
+        this.assure = true;
+        System.out.println("Assurance souscrite, franchise : " + montantFranchise + " EUR");
+    }
+
+    @Override
+    public boolean estDisponiblePourReservation() {
+        return etat == EtatVehicule.DISPONIBLE;
+    }
+
+    @Override
+    public void reserver(Client client, int dureeJours) {
+        etat = EtatVehicule.LOUE;
+        journaliser("reservee par " + client.getNom() + " pour " + dureeJours + " jours");
+    }
+
+    @Override
+    public void libererReservation() {
+        etat = EtatVehicule.DISPONIBLE;
+        journaliser("liberee");
+    }
+
+
 }
